@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mind Hub | البوستات</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px;text-align:center;}
+.post{background:#fff;padding:10px;margin:10px;border-radius:10px;}
+textarea{width:80%;padding:8px;margin-bottom:10px;}
+button{padding:8px;border:none;border-radius:5px;background:#ff6b6b;color:#fff;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h2>📝 البوستات التعليمية</h2>
+<textarea id="text" placeholder="اكتب بوست..."></textarea><br>
+<button onclick="add()">نشر</button><br><br>
+<div id="posts"></div>
+<button onclick="goBack()">الرجوع</button>
+
+<script>
+function goBack(){ location.href="dashboard.html"; }
+
+function add(){
+  if(text.value.trim()==="") return;
+  posts.innerHTML += "<div class='post'>👤 "+text.value+"</div>";
+  text.value="";
+}
+</script>
+
+</body>
+</html>

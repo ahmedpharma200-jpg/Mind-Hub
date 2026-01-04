@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mind Hub | Dashboard</title>
+<style>
+body{
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  font-family: Arial;
+  color:#fff;
+  margin:0;
+  text-align:center;
+}
+.container{
+  padding:50px;
+}
+button{
+  display:block;
+  margin:15px auto;
+  padding:15px;
+  width:260px;
+  border:none;
+  border-radius:15px;
+  background:#ff6b6b;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+}
+.small{
+  margin-top:20px;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🚀 Mind Hub</h1>
+  <p id="welcome"></p>
+
+  <button>💬 الدردشة</button>
+  <button>📝 البوستات</button>
+  <button>🤖 AI</button>
+  <button>📚 الامتحانات</button>
+  <button>🎤 بريزنتيشن</button>
+
+  <div class="small">
+    <button onclick="logout()">تسجيل خروج</button>
+  </div>
+</div>
+
+<script>
+const email = localStorage.getItem("email");
+const role = localStorage.getItem("role");
+
+if(!email){
+  location.href="index.html";
+}
+
+welcome.innerText =
+  role === "admin"
+  ? "👑 مرحبًا أيها الأدمن"
+  : "🎓 مرحبًا يا طالب";
+
+function logout(){
+  localStorage.clear();
+  location.href="index.html";
+}
+</script>
+
+</body>
+</html>

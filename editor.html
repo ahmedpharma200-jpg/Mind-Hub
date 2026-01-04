@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mind Hub | Editor</title>
+<style>
+body{font-family:Arial;background:#1e1e2f;color:#fff;padding:20px;text-align:center;}
+textarea,input{width:70%;padding:8px;margin:5px;}
+button{padding:8px;border:none;border-radius:5px;background:#ff6b6b;color:#fff;cursor:pointer;margin:5px;}
+.box{background:#2b2b40;padding:15px;margin:10px;border-radius:10px;}
+</style>
+</head>
+<body>
+
+<h1>🔧 محرر سريع - Mind Hub</h1>
+
+<h2>📝 البوستات</h2>
+<textarea id="postText" placeholder="اكتب بوست..."></textarea><br>
+<button onclick="addPost()">نشر</button>
+<div id="postList" class="box"></div>
+
+<h2>📚 الامتحانات</h2>
+<input id="examQ" placeholder="السؤال"><br>
+<input id="examA" placeholder="الإجابة الصحيحة"><br>
+<button onclick="addExam()">إضافة</button>
+<div id="examList" class="box"></div>
+
+<h2>🎤 البريزنتيشن</h2>
+<textarea id="slideText" placeholder="اكتب محتوى البريزنتيشن..."></textarea><br>
+<button onclick="addSlide()">إضافة</button>
+<div id="slideList" class="box"></div>
+
+<h2>🤖 AI</h2>
+<input id="aiQ" placeholder="اكتب مسألة"><br>
+<input id="aiR" placeholder="الرد"><br>
+<button onclick="addAI()">إضافة</button>
+<div id="aiList" class="box"></div>
+
+<button onclick="goDashboard()">الرجوع للصفحة الرئيسية</button>
+
+<script>
+// ======= البوستات =======
+let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+let exams = JSON.parse(localStorage.getItem("exams") || "[]");
+let slides = JSON.parse(localStorage.getItem("slides") || "[]");
+let aiData = JSON.parse(localStorage.getItem("ai") || "[]");
+
+function renderPosts(){ 
+  postList.innerHTML = posts.map(p=>"👤 "+p).join("<br>"); 
+}
+function addPost(){
+  if(!postText.value) return;
+  posts.push(postText.value);
+  localStorage.setItem("posts", JSON.stringify(posts));
+  postText.value="";
+  renderPosts();
+}
+renderPosts();
+
+// ======= الامتحانات =======
+function renderExams(){ 
+  examList.innerHTML = exams.map(e=>"❓ "+e.q+" ✅ "+e.a).join("<br>"); 
+}
+function addExam(){
+  if(!examQ.value || !examA.value) return;
+  exams.push({q:examQ.value,a:examA.value});
+  localStorage.setItem("exams", JSON.stringify(exams));
+  examQ.value=""; examA.value="";
+  renderExams();
+}
+renderExams();
+
+// ======= البريزنتيشن =======
+function renderSlides(){ 
+  slideList.innerHTML = slides.map(s=>"📌 "+s).join("<br>"); 
+}
+function addSlide(){
+  if(!slideText.value) return;
+  slides.push(slideText.value);
+  localStorage.setItem("slides", JSON.stringify(slides));
+  slideText.value="";
+  renderSlides();
+}
+renderSlides();
+
+// ======= AI =======
+function renderAI(){ 
+  aiList.innerHTML = aiData.map(a=>"❓ "+a.q+" ➡️ "+a.r).join("<br>"); 
+}
+function addAI(){
+  if(!aiQ.value || !aiR.value) return;
+  aiData.push({q:aiQ.value,r:aiR.value});
+  localStorage.setItem("ai", JSON.stringify(aiData));
+  aiQ.value=""; aiR.value="";
+  renderAI();
+}
+renderAI();
+
+function goDashboard(){ location.href="dashboard.html"; }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mind Hub | AI</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px;text-align:center;}
+input{width:70%;padding:8px;margin-bottom:10px;}
+button{padding:8px;border:none;border-radius:5px;background:#ff6b6b;color:#fff;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h2>🤖 AI لحل المسائل</h2>
+<input id="q" placeholder="اكتب مسألة...">
+<button onclick="solve()">حل</button>
+<p id="ans"></p><br>
+<button onclick="goBack()">الرجوع</button>
+
+<script>
+function goBack(){ location.href="dashboard.html"; }
+
+function solve(){
+  const t = q.value.trim();
+  if(!t){ ans.innerText=""; return; }
+  if(t.includes("2+2")) ans.innerText="2 + 2 = 4 ✅";
+  else ans.innerText="🤖 حل المسألة غير متوفر حاليا";
+}
+</script>
+
+</body>
+</html>

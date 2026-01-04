@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mind Hub | الدردشة</title>
+<style>
+body{font-family:Arial;background:#1e1e2f;color:#fff;padding:20px;text-align:center;}
+.chat-box{height:300px;overflow:auto;background:#2b2b40;padding:10px;border-radius:10px;margin-bottom:10px;}
+input{width:70%;padding:8px;border-radius:5px;border:none;}
+button{padding:8px;border:none;border-radius:5px;background:#ff6b6b;color:#fff;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h2>💬 الدردشة</h2>
+<div class="chat-box" id="chat"></div>
+<input id="msg" placeholder="اكتب رسالة..."><button onclick="send()">إرسال</button><br><br>
+<button onclick="goBack()">الرجوع</button>
+
+<script>
+function goBack(){ location.href="dashboard.html"; }
+
+const bad=["شتيمة1","شتيمة2"];
+function send(){
+  let t = msg.value.trim();
+  if(!t) return;
+  if(bad.some(w=>t.includes(w))){ alert("❌ ممنوع الشتايم"); return; }
+  chat.innerHTML += "<p>👤 "+t+"</p>";
+  msg.value="";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mind Hub | بريزنتيشن</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px;text-align:center;}
+textarea{width:80%;padding:8px;margin-bottom:10px;}
+button{padding:8px;border:none;border-radius:5px;background:#ff6b6b;color:#fff;cursor:pointer;}
+.slide{background:#fff;padding:10px;margin:10px;border-radius:10px;}
+</style>
+</head>
+<body>
+
+<h2>🎤 بريزنتيشن الطلبة</h2>
+<textarea id="slide" placeholder="اكتب محتوى البريزنتيشن"></textarea><br>
+<button onclick="add()">إضافة</button><br><br>
+<div id="slides"></div>
+<button onclick="goBack()">الرجوع</button>
+
+<script>
+function goBack(){ location.href="dashboard.html"; }
+
+function add(){
+  if(slide.value.trim()==="") return;
+  slides.innerHTML += "<div class='slide'>📌 "+slide.value+"</div>";
+  slide.value="";
+}
+</script>
+
+</body>
+</html>

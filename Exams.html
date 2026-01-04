@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mind Hub | الامتحانات</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px;text-align:center;}
+input{width:60%;padding:8px;margin:5px 0;}
+button{padding:8px;border:none;border-radius:5px;background:#ff6b6b;color:#fff;cursor:pointer;}
+.question{background:#fff;padding:10px;margin:10px;border-radius:10px;}
+</style>
+</head>
+<body>
+
+<h2>📚 امتحانات الطلاب</h2>
+<input id="q" placeholder="اكتب السؤال"><br>
+<input id="a" placeholder="الإجابة الصحيحة"><br>
+<button onclick="add()">إضافة سؤال</button><br><br>
+<div id="exam"></div>
+<button onclick="goBack()">الرجوع</button>
+
+<script>
+function goBack(){ location.href="dashboard.html"; }
+
+function add(){
+  if(!q.value || !a.value) return;
+  exam.innerHTML += "<div class='question'>❓ "+q.value+"<br>✅ "+a.value+"</div>";
+  q.value=""; a.value="";
+}
+</script>
+
+</body>
+</html>

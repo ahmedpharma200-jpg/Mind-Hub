@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mind Hub | Login</title>
+<style>
+body{
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  font-family: Arial;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+  color:#fff;
+}
+.box{
+  background: rgba(0,0,0,.4);
+  padding:30px;
+  border-radius:15px;
+  width:320px;
+  text-align:center;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:10px;
+  border:none;
+}
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#ff6b6b;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Mind Hub</h1>
+
+  <input id="email" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="login()">دخول</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+// ===== الحسابات =====
+const users = [
+  { email: "student1@test.com", password: "1111", role: "student" },
+  { email: "student2@test.com", password: "2222", role: "student" },
+  { email: "student3@test.com", password: "3333", role: "student" },
+  { email: "student4@test.com", password: "4444", role: "student" },
+
+  { email: "admin@test.com", password: "admin123", role: "admin" }
+];
+
+// ===== تسجيل الدخول =====
+function login(){
+  const e = email.value;
+  const p = pass.value;
+
+  const user = users.find(u => u.email === e && u.password === p);
+
+  if(user){
+    localStorage.setItem("email", user.email);
+    localStorage.setItem("role", user.role);
+    location.href = "dashboard.html";
+  }else{
+    msg.innerText = "بيانات غلط ❌";
+  }
+}
+</script>
+
+</body>
+</html>
